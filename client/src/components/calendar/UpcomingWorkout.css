@@ -1,0 +1,345 @@
+/* ==========================================
+   UPCOMING WORKOUT CARD
+========================================== */
+
+.upcoming-card{
+    background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+    border-radius:24px;
+    padding:28px;
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:
+        0 15px 35px rgba(15,23,42,.08),
+        0 8px 20px rgba(37,99,235,.08);
+    transition:.35s ease;
+    overflow:hidden;
+}
+
+.upcoming-card:hover{
+    transform:translateY(-6px);
+    box-shadow:
+        0 25px 45px rgba(15,23,42,.12),
+        0 12px 30px rgba(37,99,235,.15);
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.upcoming-card h2{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:28px;
+    font-weight:700;
+    color:#0f172a;
+    margin-bottom:25px;
+    padding-bottom:16px;
+    border-bottom:2px solid #eef2f7;
+}
+
+.upcoming-card h2::before{
+    content:"🏋️";
+    font-size:28px;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.no-workout{
+    text-align:center;
+    padding:55px 25px;
+    background:#f8fafc;
+    border-radius:18px;
+    border:2px dashed #cbd5e1;
+    color:#64748b;
+    font-size:16px;
+    line-height:1.8;
+}
+
+.no-workout::before{
+    content:"📅";
+    display:block;
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+/* ==========================================
+   LIST
+========================================== */
+
+.upcoming-list{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+/* ==========================================
+   EVENT CARD
+========================================== */
+
+.event-card{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:22px;
+    background:white;
+    border-radius:20px;
+    border-left:6px solid #2563eb;
+    box-shadow:0 10px 25px rgba(15,23,42,.06);
+    transition:.35s;
+    overflow:hidden;
+}
+
+.event-card::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:0;
+    width:90px;
+    height:90px;
+    background:rgba(37,99,235,.05);
+    border-radius:50%;
+    transform:translate(35px,-35px);
+}
+
+.event-card:hover{
+    transform:translateY(-8px);
+    box-shadow:
+        0 20px 40px rgba(15,23,42,.12),
+        0 10px 25px rgba(37,99,235,.15);
+}
+
+/* ==========================================
+   INFO
+========================================== */
+
+.event-info{
+    flex:1;
+}
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.event-title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:22px;
+    font-weight:700;
+    color:#0f172a;
+    margin-bottom:16px;
+}
+
+.event-title svg{
+    color:#2563eb;
+    font-size:22px;
+}
+
+/* ==========================================
+   DETAILS
+========================================== */
+
+.event-date,
+.event-muscle,
+.event-duration,
+.event-calories{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:8px 0;
+    color:#64748b;
+    font-size:15px;
+    font-weight:500;
+}
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.event-status{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:15px;
+    padding:8px 18px;
+    border-radius:40px;
+    background:linear-gradient(135deg,#dcfce7,#bbf7d0);
+    color:#15803d;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.4px;
+}
+
+/* ==========================================
+   ACTIONS
+========================================== */
+
+.event-actions{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.event-delete{
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:50%;
+    background:#fef2f2;
+    color:#dc2626;
+    cursor:pointer;
+    transition:.35s;
+    font-size:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.event-delete:hover{
+    background:#dc2626;
+    color:white;
+    transform:rotate(10deg) scale(1.08);
+    box-shadow:0 12px 25px rgba(220,38,38,.35);
+}
+
+/* Optional Edit Button */
+
+.event-edit{
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:50%;
+    background:#dbeafe;
+    color:#2563eb;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.event-edit:hover{
+    background:#2563eb;
+    color:white;
+    transform:scale(1.08);
+}
+
+/* Optional Complete Button */
+
+.event-complete{
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:50%;
+    background:#dcfce7;
+    color:#16a34a;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.event-complete:hover{
+    background:#16a34a;
+    color:white;
+    transform:scale(1.08);
+}
+
+/* ==========================================
+   HOVER EFFECT
+========================================== */
+
+.event-card:hover .event-title{
+    color:#2563eb;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+.event-card{
+
+flex-direction:column;
+align-items:flex-start;
+
+}
+
+.event-actions{
+
+width:100%;
+flex-direction:row;
+justify-content:flex-end;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.upcoming-card{
+
+padding:20px;
+
+}
+
+.upcoming-card h2{
+
+font-size:22px;
+
+}
+
+.event-title{
+
+font-size:18px;
+
+}
+
+.event-date,
+.event-muscle,
+.event-duration,
+.event-calories{
+
+font-size:14px;
+
+}
+
+.event-actions{
+
+justify-content:space-between;
+
+}
+
+.event-delete,
+.event-edit,
+.event-complete{
+
+width:44px;
+height:44px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.upcoming-card{
+
+padding:16px;
+
+}
+
+.event-card{
+
+padding:18px;
+
+}
+
+.event-actions{
+
+width:100%;
+justify-content:space-evenly;
+
+}
+
+}

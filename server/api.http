@@ -1,0 +1,427 @@
+@baseUrl = http://localhost:5000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTQ4NTdmZGJiMmEyM2Q2M2IyNDFjMSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzgzOTI0MDk1LCJleHAiOjE3ODQ1Mjg4OTV9.XQD7aumrDpFySotmR8uDW9Zbl28uFgJxEDhHGnY4mTM
+
+### Home API
+GET {{baseUrl}}/
+
+### Register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Riya",
+  "email": "riya@test.com",
+  "phone": "+919876543210",
+  "password": "123456",
+  "age": 22,
+  "gender": "Female",
+  "height": 165,
+  "weight": 55,
+  "goal": "Maintain",
+  "activityLevel": "Sedentary",
+  "profileImage": ""
+}
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "bhumi@gmail.com",
+  "password": "bhumi123"
+}
+
+### Profile
+GET {{baseUrl}}/api/auth/profile
+Authorization: Bearer {{token}}
+
+### Get Categories
+GET {{baseUrl}}/api/categories
+Authorization: Bearer {{token}}
+
+### Get Exercises
+GET {{baseUrl}}/api/exercises
+Authorization: Bearer {{token}}
+
+### Get Workouts
+GET {{baseUrl}}/api/workouts
+Authorization: Bearer {{token}}
+
+### Get Progress
+GET {{baseUrl}}/api/progress
+Authorization: Bearer {{token}}
+
+### Get Diets
+GET {{baseUrl}}/api/diets   
+Authorization: Bearer {{token}}
+
+### Get All Diet Plans
+GET {{baseUrl}}/api/diets
+Authorization: Bearer {{token}}
+
+### Create Diet Plan
+POST {{baseUrl}}/api/diets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Weight Loss Veg Plan",
+  "dietType": "Veg",
+  "goal": "Weight Loss",
+
+  "breakfast": [
+    {
+      "name": "Oats",
+      "calories": 250,
+      "protein": 10,
+      "carbs": 35,
+      "fats": 4
+    }
+  ],
+
+  "lunch": [
+    {
+      "name": "Dal Rice",
+      "calories": 420,
+      "protein": 18,
+      "carbs": 55,
+      "fats": 8
+    }
+  ],
+
+  "snacks": [
+    {
+      "name": "Apple",
+      "calories": 90,
+      "protein": 1,
+      "carbs": 22,
+      "fats": 0
+    }
+  ],
+
+  "dinner": [
+    {
+      "name": "Paneer Salad",
+      "calories": 350,
+      "protein": 25,
+      "carbs": 10,
+      "fats": 12
+    }
+  ],
+
+  "waterGoal": 3000
+}
+
+### Admin Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "riya@gmail.com",
+  "password": "123456"
+}
+
+### Update Diet Plan
+PUT {{baseUrl}}/api/diets/6a546b1e7d0e6bdcaf7e9101
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Updated Weight Gain Diet",
+  "dietType": "Non-Veg",
+  "goal": "Weight Gain",
+  "waterGoal": 3500
+}
+
+### Delete Diet Plan
+DELETE {{baseUrl}}/api/diets/6a546b1e7d0e6bdcaf7e9101
+Authorization: Bearer {{token}}
+
+### Add Water
+POST {{baseUrl}}/api/water
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 500,
+  "unit": "ml"
+}
+
+### Today's Water Intake
+GET {{baseUrl}}/api/water/today
+Authorization: Bearer {{token}}
+
+### Water History
+GET {{baseUrl}}/api/water/history
+Authorization: Bearer {{token}}
+
+### Delete Water Record
+DELETE {{baseUrl}}/api/water/6a546ef7e579199dbba3a29e
+Authorization: Bearer {{token}}
+
+### Add Sleep
+POST {{baseUrl}}/api/sleep
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "sleepTime":"22:30",
+  "wakeTime":"06:30",
+  "duration":8,
+  "quality":5,
+  "notes":"Good sleep"
+}
+
+### Get Sleep Records
+GET {{baseUrl}}/api/sleep
+Authorization: Bearer {{token}}
+
+### Weekly Summary
+GET {{baseUrl}}/api/sleep/summary
+Authorization: Bearer {{token}}
+
+### Delete Sleep Record
+DELETE {{baseUrl}}/api/sleep/6a54701654cc0ffa87cc6ccd
+Authorization: Bearer {{token}}
+
+### Add Food
+POST {{baseUrl}}/api/calories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "mealType":"Breakfast",
+  "foodName":"Oats",
+  "calories":250,
+  "protein":10,
+  "carbs":35,
+  "fats":5
+}
+
+### Today's Calories
+GET {{baseUrl}}/api/calories/today
+Authorization: Bearer {{token}}
+
+### Food History
+GET {{baseUrl}}/api/calories/history
+Authorization: Bearer {{token}}
+
+### Delete Food
+DELETE {{baseUrl}}/api/calories/6a5471ba4e4e07a4f661b5f5
+Authorization: Bearer {{token}}
+
+### Dashboard Summary
+GET {{baseUrl}}/api/dashboard
+Authorization: Bearer {{token}}
+
+### Create Goal
+POST {{baseUrl}}/api/goals
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title":"Lose 5 Kg",
+  "goalType":"Weight Loss",
+  "targetValue":5,
+  "currentValue":0,
+  "unit":"kg",
+  "endDate":"2026-12-31"
+}
+
+### Get Goals
+GET {{baseUrl}}/api/goals
+Authorization: Bearer {{token}}
+
+### Update Goal
+PUT {{baseUrl}}/api/goals/6a5475432bbb342ad14b0edf
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentValue":3
+}
+
+### Delete Goal
+DELETE {{baseUrl}}/api/goals/6a5475432bbb342ad14b0edf
+Authorization: Bearer {{token}}
+
+### Create Notification
+POST {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Morning Workout",
+  "message": "Time for your workout!",
+  "type": "Workout",
+  "remindAt": "2026-07-15T07:00:00.000Z"
+}
+
+### Get Notifications
+GET {{baseUrl}}/api/notifications
+Authorization: Bearer {{token}}
+
+### Mark Notification as Read
+PUT {{baseUrl}}/api/notifications/6a547665ba6e756416f64fb6/read
+Authorization: Bearer {{token}}
+
+### Delete Notification
+DELETE {{baseUrl}}/api/notifications/6a547665ba6e756416f64fb6
+Authorization: Bearer {{token}}
+
+### Admin Dashboard
+GET {{baseUrl}}/api/admin/dashboard
+Authorization: Bearer {{token}}
+
+### Get All Users
+GET {{baseUrl}}/api/admin/users
+Authorization: Bearer {{token}}
+
+### Change User Role
+PUT {{baseUrl}}/api/admin/users/6a551f5bbfa585dc1e32a905/role
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "role": "admin"
+}
+
+### Delete User
+DELETE {{baseUrl}}/api/admin/users/6a551f5bbfa585dc1e32a905
+Authorization: Bearer {{token}}
+
+### Daily Report
+GET {{baseUrl}}/api/reports/daily
+Authorization: Bearer {{token}}
+
+### Weekly Report
+GET {{baseUrl}}/api/reports/weekly
+Authorization: Bearer {{token}}
+
+### Monthly Report
+GET {{baseUrl}}/api/reports/monthly
+Authorization: Bearer {{token}}
+
+### Search by Name
+GET {{baseUrl}}/api/workouts/search?search=Push
+Authorization: Bearer {{token}}
+
+###
+
+### Filter by Category
+GET {{baseUrl}}/api/workouts/search?category=Chest
+Authorization: Bearer {{token}}
+
+###
+
+### Filter by Difficulty
+GET {{baseUrl}}/api/workouts/search?difficulty=Beginner
+Authorization: Bearer {{token}}
+
+###
+
+### Filter by Status
+GET {{baseUrl}}/api/workouts/search?status=Completed
+Authorization: Bearer {{token}}
+
+###
+
+### Latest Workouts
+GET {{baseUrl}}/api/workouts/search?sort=latest
+Authorization: Bearer {{token}}
+
+###
+
+### Oldest Workouts
+GET {{baseUrl}}/api/workouts/search?sort=oldest
+Authorization: Bearer {{token}}
+
+###
+
+### Combined Filters
+GET {{baseUrl}}/api/workouts/search?search=Push&category=Chest&difficulty=Beginner&status=Completed&page=1&limit=5&sort=latest
+Authorization: Bearer {{token}}
+
+### Update theme
+PUT {{baseUrl}}/api/settings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "theme": "dark"
+}
+
+### Update units
+PUT {{baseUrl}}/api/settings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "unit": "imperial"
+}
+
+### Update notification
+PUT {{baseUrl}}/api/settings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "notifications": {
+    "workoutReminder": true,
+    "waterReminder": false,
+    "sleepReminder": true,
+    "emailNotification": true
+  }
+}
+
+### Health Check
+GET {{baseUrl}}/api/health
+
+
+### Swagger
+GET {{baseUrl}}/api-docs
+
+
+### Rate Limiter
+GET {{baseUrl}}/api/health
+
+### workoutSchedule
+POST {{baseUrl}}/api/workoutSchedule
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "date":"2026-07-20",
+    "workoutName":"Chest Workout",
+    "category":"Strength",
+    "duration":60,
+    "notes":"Bench Press + Incline"
+}
+
+### Get Workout Schedule
+GET {{baseUrl}}/api/workoutSchedule
+Authorization: Bearer {{token}}
+
+### Update Workout Schedule
+PUT {{baseUrl}}/api/workoutSchedule/6a55c38d501d08c41d8abe0e
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "workoutName":"Leg Day",
+    "category":"Strength",
+    "duration":90,
+    "completed":true
+}
+
+### Rest Day
+POST {{baseUrl}}/api/restday
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "date":"2026-07-21",
+    "reason":"Muscle Recovery",
+    "reminder":true
+}
+

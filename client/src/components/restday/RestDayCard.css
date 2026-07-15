@@ -1,0 +1,248 @@
+/* ==========================================
+   REST DAY CARD
+========================================== */
+
+.rest-card{
+    position:relative;
+    background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+    border-radius:24px;
+    padding:24px;
+    margin-bottom:24px;
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:
+        0 12px 30px rgba(15,23,42,.08),
+        0 5px 15px rgba(59,130,246,.08);
+    transition:all .35s ease;
+    overflow:hidden;
+}
+
+.rest-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:6px;
+    height:100%;
+    background:linear-gradient(180deg,#22c55e,#16a34a);
+}
+
+.rest-card:hover{
+    transform:translateY(-8px);
+    box-shadow:
+        0 20px 40px rgba(15,23,42,.15),
+        0 10px 25px rgba(34,197,94,.15);
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.rest-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:18px;
+}
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.rest-card h3{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:0;
+    font-size:22px;
+    font-weight:700;
+    color:#0f172a;
+}
+
+.rest-card h3 svg{
+    font-size:24px;
+    color:#22c55e;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.rest-card p{
+    margin:10px 0;
+    color:#64748b;
+    line-height:1.7;
+    font-size:15px;
+}
+
+/* ==========================================
+   INFO SECTION
+========================================== */
+
+.rest-info{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    margin-top:18px;
+}
+
+.info-box{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    padding:14px;
+    transition:.3s;
+}
+
+.info-box:hover{
+    background:#eff6ff;
+    transform:translateY(-2px);
+}
+
+.info-title{
+    font-size:13px;
+    color:#64748b;
+    margin-bottom:5px;
+}
+
+.info-value{
+    font-size:16px;
+    font-weight:700;
+    color:#1e293b;
+}
+
+/* ==========================================
+   STATUS BADGE
+========================================== */
+
+.rest-status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:18px;
+    padding:8px 16px;
+    border-radius:50px;
+    background:#dcfce7;
+    color:#15803d;
+    font-size:13px;
+    font-weight:700;
+}
+
+/* ==========================================
+   DELETE BUTTON
+========================================== */
+
+.delete-btn{
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:50%;
+    background:#fef2f2;
+    color:#dc2626;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:18px;
+    transition:all .3s ease;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+    color:#fff;
+    transform:rotate(10deg) scale(1.1);
+    box-shadow:0 10px 20px rgba(220,38,38,.35);
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.card-actions{
+    display:flex;
+    gap:12px;
+    margin-top:22px;
+}
+
+.edit-btn,
+.view-btn{
+    flex:1;
+    border:none;
+    border-radius:12px;
+    padding:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.edit-btn{
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+.edit-btn:hover{
+    background:#2563eb;
+    color:white;
+}
+
+.view-btn{
+    background:#ecfdf5;
+    color:#16a34a;
+}
+
+.view-btn:hover{
+    background:#16a34a;
+    color:white;
+}
+
+/* ==========================================
+   HOVER GLOW
+========================================== */
+
+.rest-card:hover h3{
+    color:#16a34a;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+.rest-card{
+
+padding:18px;
+
+}
+
+.rest-card-top{
+
+flex-direction:column;
+gap:15px;
+
+}
+
+.rest-card h3{
+
+font-size:20px;
+
+}
+
+.rest-info{
+
+grid-template-columns:1fr;
+
+}
+
+.card-actions{
+
+flex-direction:column;
+
+}
+
+.delete-btn{
+
+align-self:flex-end;
+
+}
+
+}
